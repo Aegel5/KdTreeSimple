@@ -24,7 +24,7 @@ struct GameUnit {
 int main() {
     setlocale(LC_ALL, "en_US.utf8");
     // Настройка генератора случайных чисел
-    std::mt19937 rng(42); // Фиксированный сид для воспроизводимости тестов
+    std::mt19937 rng(99); // Фиксированный сид для воспроизводимости тестов
     std::uniform_real_distribution<float> dist(0.0f, 100.0f);
 
     const int NUM_POINTS = 1000;
