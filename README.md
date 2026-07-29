@@ -34,14 +34,13 @@ struct MyPoint {
 ### Поиск одного ближайшего соседа (Nearest Neighbor)
 
 ```cpp
-#include "kdtree_build.h"
-#include "kdtree_query.h"
+#include "KdTreeSimple.h"
 
 // Настройка контекста поиска
 KDTree::QueryContext<MyPoint> ctx{ MyPoint{2.5f, 2.5f}, std::numeric_limits<float>::infinity() };
 const MyPoint* best_match = nullptr;
 
-KDTree::query(std::span<const KDTree::Node<MyPoint>>(nodes), ctx, [&](const MyPoint& data, auto& q_ctx) {
+KDTree::query(nodes, ctx, [&](const MyPoint& data, auto& q_ctx) {
     float dx = data.x - q_ctx.point.x;
     float dy = data.y - q_ctx.point.y;
     float dist_sq = dx * dx + dy * dy;
